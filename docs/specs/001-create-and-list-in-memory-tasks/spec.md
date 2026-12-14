@@ -23,7 +23,7 @@ As a client of the Task API, I want to list all tasks, so that I can show what n
 - **AC-001.1** Given a running service, when a client sends `POST /tasks` with JSON `{"title": "Buy milk", "due_date": "2027-01-31"}`, then the response is 201 with JSON holding `id` (a string no other task has), `title` `"Buy milk"` and `due_date` `"2027-01-31"`. (smoke)
 - **AC-001.2** Given a running service, when a client sends `POST /tasks` with JSON `{"title": "Buy milk"}` and no `due_date`, then the response is 201 and the returned task has `due_date` `null`. (smoke)
 - **AC-001.3** Given tasks were created, when a client sends `GET /tasks`, then the response is 200 with a JSON array holding every created task with the same `id`, `title` and `due_date` as returned on creation, oldest first. (smoke)
-- **AC-001.4** Given a freshly started service with no tasks created, when a client sends `GET /tasks`, then the response is 200 with an empty JSON array `[]`.
+- ~~**AC-001.4**~~ superseded by AC-002.1 on 2026-12-14: Given a freshly started service with no tasks created, when a client sends `GET /tasks`, then the response is 200 with an empty JSON array `[]`.
 - **AC-001.5** Given a running service, when a client sends `POST /tasks` whose `title` is missing, not a string, empty, only whitespace, or longer than 200 characters, then the response is 422 naming the field `title`, and no task is added to the list.
 - **AC-001.6** Given a running service, when a client sends `POST /tasks` whose `due_date` is not a calendar date in the form `YYYY-MM-DD` (for example `"31.01.2027"`, `"2027-02-30"` or `"tomorrow"`), then the response is 422 naming the field `due_date`, and no task is added to the list.
 - **AC-001.7** Given a title with surrounding spaces such as `"  Buy milk  "`, when the task is created, then the returned and listed `title` is `"Buy milk"`.
@@ -60,3 +60,4 @@ As a client of the Task API, I want to list all tasks, so that I can show what n
 - 2026-12-14 approved
 - 2026-12-14 building
 - 2026-12-14 done
+- 2026-12-14 AC-001.4 superseded by AC-002.1
