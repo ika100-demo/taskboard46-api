@@ -1,7 +1,7 @@
 ---
 spec_id: 002-persistent-tasks-in-postgres
 title: Persistent tasks in Postgres
-status: building
+status: done
 priority: P1
 shape: service-python
 parent: ika100-demo/taskboard46-gitops:001-persistent-tasks-in-postgres-and-task
@@ -150,3 +150,4 @@ Oldest first means by a stored creation order (a sequence or creation timestamp 
 - 2026-12-14 created from the system plan, with its criteria (spec 147)
 - 2026-12-14 approved
 - 2026-12-14 building
+- 2026-12-14 done
