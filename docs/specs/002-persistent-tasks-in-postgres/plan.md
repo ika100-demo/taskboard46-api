@@ -17,6 +17,7 @@ tasks:
     covers: [AC-002.1, AC-002.2, AC-002.3, AC-002.4, AC-002.5, AC-002.7]
     parallel_safe: true
     depends_on: [t1]
+    done: true
   - id: t3
     title: Wire the Postgres store into the app, 503 handler and database readiness
     files: [src/taskboard46_api/main.py, src/taskboard46_api/tasks/router.py, src/taskboard46_api/tasks/store.py, tests/conftest.py, tests/test_task_store.py, docs/env-vars.md, docs/project-notes.md]
