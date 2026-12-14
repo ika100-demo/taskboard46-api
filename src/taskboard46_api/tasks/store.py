@@ -7,6 +7,8 @@ import uuid
 from datetime import date
 from typing import Protocol
 
+from fastapi import Request
+
 from .models import Task
 
 STORAGE_UNAVAILABLE_DETAIL = "Task storage is unavailable. Please try again later."
@@ -53,8 +55,7 @@ class TaskStore:
         return True
 
 
-_store = TaskStore()
-
-
-def get_task_store() -> TaskStore:
-    return _store
+def get_task_store(request: Request) -> TaskRepository:
+    """The store the app lifespan put on the app state."""
+    store: TaskRepository = request.app.state.task_store
+    return store
